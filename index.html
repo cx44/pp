@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El sector primario en nuestro entorno — Almería</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#0e0e0e;
+  --card:#181818;
+  --card-border:#252525;
+  --accent:#8cb369;
+  --accent-glow:rgba(140,179,105,.15);
+  --text:#e8e8e8;
+  --text-dim:#888;
+  --white:#fff;
+  --radius:20px;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ===== HERO ===== */
+.hero{
+  position:relative;
+  height:100vh;
+  min-height:520px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+}
+.hero-bg img{
+  width:100%;height:100%;
+  object-fit:cover;
+  filter:brightness(.3) saturate(1.2);
+  transform:scale(1.06);
+  animation:zoomOut 12s ease-out forwards;
+}
+@keyframes zoomOut{to{transform:scale(1)}}
+
+.hero::after{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(14,14,14,.2) 0%,rgba(14,14,14,.0) 30%,rgba(14,14,14,.85) 100%);
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;
+  padding:0 1.5rem;
+  max-width:700px;
+}
+.hero-tag{
+  display:inline-block;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  border:1px solid rgba(140,179,105,.3);
+  padding:.35rem 1.1rem;
+  border-radius:50px;
+  margin-bottom:1.2rem;
+  opacity:0;animation:up .7s .2s forwards;
+}
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(2rem,5.5vw,3.6rem);
+  font-weight:700;
+  color:var(--white);
+  margin-bottom:.5rem;
+  opacity:0;animation:up .7s .4s forwards;
+}
+.hero p{
+  font-size:clamp(.95rem,2vw,1.15rem);
+  color:rgba(255,255,255,.65);
+  margin-bottom:2rem;
+  opacity:0;animation:up .7s .6s forwards;
+}
+.hero-btn{
+  display:inline-flex;
+  align-items:center;gap:.5rem;
+  padding:.85rem 2rem;
+  background:var(--accent);
+  color:#111;
+  border:none;border-radius:50px;
+  font-size:.9rem;font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .25s,box-shadow .25s;
+  opacity:0;animation:up .7s .8s forwards;
+}
+.hero-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(140,179,105,.3)}
+
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== INTRO ===== */
+.intro{
+  max-width:680px;
+  margin:0 auto;
+  padding:3.5rem 1.5rem 1rem;
+  text-align:center;
+}
+.intro p{
+  font-size:1.05rem;
+  color:var(--text-dim);
+  line-height:1.8;
+}
+
+/* ===== SLIDESHOW ===== */
+.slideshow{
+  max-width:960px;
+  margin:0 auto;
+  padding:3rem 1.5rem 4rem;
+}
+
+.slide-container{
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#000;
+  box-shadow:0 8px 50px rgba(0,0,0,.5);
+  border:1px solid var(--card-border);
+}
+
+.slide-viewport{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  overflow:hidden;
+  background:#000;
+}
+
+.slide{
+  position:absolute;inset:0;
+  opacity:0;
+  transition:opacity .8s ease;
+}
+.slide.active{opacity:1}
+
+.slide img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  cursor:pointer;
+}
+
+/* Fade negro en los bordes */
+.slide-viewport::before{
+  content:'';
+  position:absolute;inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.08) 0%,transparent 15%,transparent 80%,rgba(0,0,0,.35) 100%),
+    linear-gradient(90deg,rgba(0,0,0,.12) 0%,transparent 10%,transparent 90%,rgba(0,0,0,.12) 100%);
+}
+
+/* Flechas */
+.arrow{
+  position:absolute;
+  top:50%;transform:translateY(-50%);
+  z-index:5;
+  width:50px;height:50px;
+  background:rgba(0,0,0,.45);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+  color:#fff;
+  font-size:1.3rem;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.arrow:hover{background:rgba(140,179,105,.35);border-color:rgba(140,179,105,.4);transform:translateY(-50%) scale(1.06)}
+.arrow:active{transform:translateY(-50%) scale(.95)}
+.arrow-l{left:16px}
+.arrow-r{right:16px}
+
+/* Info panel */
+.slide-info{
+  padding:1.5rem 2rem 1.8rem;
+  background:var(--card);
+  border-top:1px solid var(--card-border);
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:1.5rem;
+}
+.slide-text{flex:1;min-width:0}
+
+.slide-tag{
+  display:inline-block;
+  font-size:.68rem;font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:.4rem;
+}
+.slide-title{
+  font-family:Georgia,serif;
+  font-size:1.2rem;
+  color:var(--white);
+  margin-bottom:.3rem;
+}
+.slide-desc{
+  font-size:.88rem;
+  color:var(--text-dim);
+  line-height:1.6;
+}
+
+/* Dots + counter */
+.slide-nav{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:.8rem;
+  padding-top:.25rem;
+}
+.dots{
+  display:flex;gap:6px;
+}
+.dot{
+  width:8px;height:8px;
+  border-radius:50%;
+  border:none;
+  background:rgba(255,255,255,.15);
+  cursor:pointer;
+  transition:background .3s,transform .3s;
+}
+.dot.active{background:var(--accent);transform:scale(1.3)}
+.counter{
+  font-size:.75rem;
+  color:var(--text-dim);
+  font-variant-numeric:tabular-nums;
+}
+
+/* ===== LIGHTBOX ===== */
+.lightbox{
+  position:fixed;inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.95);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s;
+  cursor:zoom-out;
+}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox img{
+  max-width:94vw;max-height:92vh;
+  object-fit:contain;
+  border-radius:6px;
+  transform:scale(.93);
+  transition:transform .35s;
+}
+.lightbox.open img{transform:scale(1)}
+.lb-close{
+  position:absolute;top:1rem;right:1rem;
+  width:44px;height:44px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;color:#fff;
+  font-size:1.3rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.lb-close:hover{background:rgba(255,255,255,.18)}
+
+/* ===== INFO BUTTON (créditos ocultos) ===== */
+.info-btn{
+  position:fixed;
+  bottom:1.2rem;right:1.2rem;
+  z-index:800;
+  width:36px;height:36px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:50%;
+  color:var(--text-dim);
+  font-family:Georgia,serif;
+  font-size:.95rem;
+  font-style:italic;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .2s,color .2s;
+}
+.info-btn:hover{background:rgba(140,179,105,.15);color:var(--accent)}
+
+.info-popup{
+  position:fixed;
+  bottom:4rem;right:1.2rem;
+  z-index:800;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:14px;
+  padding:1.2rem 1.5rem;
+  min-width:220px;
+  box-shadow:0 12px 40px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity .25s,transform .25s;
+}
+.info-popup.show{opacity:1;pointer-events:all;transform:translateY(0)}
+.info-popup p{font-size:.82rem;color:var(--text-dim);line-height:1.6}
+.info-popup .nombres{color:var(--white);font-weight:600;font-size:.88rem;margin-bottom:.15rem}
+.info-popup .escuela{color:var(--accent);font-size:.8rem;margin-top:.5rem}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .slide-viewport{aspect-ratio:3/4}
+  .arrow{width:42px;height:42px;font-size:1.1rem}
+  .arrow-l{left:10px}
+  .arrow-r{right:10px}
+  .slide-info{
+    flex-direction:column;
+    padding:1.2rem 1.2rem 1.4rem;
+    gap:.8rem;
+  }
+  .slide-nav{
+    flex-direction:row-reverse;
+    align-items:center;
+    width:100%;
+    justify-content:space-between;
+  }
+  .slide-title{font-size:1.05rem}
+  .slideshow{padding:2rem 1rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <img src="fotos/tractor-olivar.jpg" alt="Campo de Almería">
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Proyecto fotográfico</span>
+    <h1>El sector primario en nuestro entorno</h1>
+    <p>La riqueza agrícola, ganadera y pesquera de Almería</p>
+    <a href="#galeria" class="hero-btn sound-btn">Ver fotografías ↓</a>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <p>Almería es una provincia donde la agricultura, la ganadería y la pesca forman parte del día a día. Invernaderos, campos de olivos, rebaños y balsas de riego llenan nuestro paisaje. Con este proyecto queremos enseñar, a través de nuestras propias fotos, cómo es el sector primario que nos rodea.</p>
+</section>
+
+<!-- SLIDESHOW -->
+<section class="slideshow" id="galeria">
+  <div class="slide-container">
+
+    <div class="slide-viewport" id="viewport"></div>
+
+    <button class="arrow arrow-l sound-btn" id="prev" aria-label="Anterior">‹</button>
+    <button class="arrow arrow-r sound-btn" id="next" aria-label="Siguiente">›</button>
+
+    <div class="slide-info">
+      <div class="slide-text">
+        <div class="slide-tag" id="sTag"></div>
+        <h3 class="slide-title" id="sTitle"></h3>
+        <p class="slide-desc" id="sDesc"></p>
+      </div>
+      <div class="slide-nav">
+        <div class="dots" id="dots"></div>
+        <span class="counter" id="counter"></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb">
+  <button class="lb-close sound-btn" id="lbClose" aria-label="Cerrar">✕</button>
+  <img src="" alt="" id="lbImg">
+</div>
+
+<!-- INFO BUTTON (créditos ocultos) -->
+<button class="info-btn sound-btn" id="infoBtn" aria-label="Créditos">i</button>
+<div class="info-popup" id="infoPopup">
+  <p class="nombres">Mohamed Ahmed · Jaime Soto Buen Dia</p>
+  <p>Proyecto escolar — El sector primario en nuestro entorno</p>
+  <p class="escuela">IES Luz Del Mar · Almería</p>
+</div>
+
+<script>
+/* ===== FOTOS ===== */
+const F = [
+  { src:'fotos/agricultor-cosecha.jpg',   tag:'Agricultura',        t:'El trabajo del agricultor',     d:'Un agricultor recogiendo hortalizas a mano dentro del invernadero.' },
+  { src:'fotos/invernadero-cultivo.jpg',   tag:'Agricultura',        t:'Cultivo bajo invernadero',      d:'Plantas creciendo en hileras dentro de un invernadero, protegidas y listas para crecer todo el año.' },
+  { src:'fotos/invernadero-recoleccion.jpg',tag:'Productos de la tierra',t:'Listos para recoger',      d:'Cajas de cosecha preparadas entre las plantas para llevar los productos frescos al mercado.' },
+  { src:'fotos/tractor-olivar.jpg',        tag:'Paisaje rural',      t:'Trabajando el olivar',          d:'Un tractor labra la tierra entre olivos con las montañas de fondo.' },
+  { src:'fotos/ovejas-pastando.jpg',       tag:'Ganadería',          t:'Ovejas pastando',               d:'Un rebaño de ovejas come hierba en un prado verde, parte del paisaje almeriense.' },
+  { src:'fotos/balsa-riego.jpg',           tag:'Tecnología agrícola',t:'Balsa de riego',                d:'Una balsa donde se guarda agua para regar los cultivos. El agua es muy valiosa aquí.' },
+  { src:'fotos/invernaderos-exterior.jpg', tag:'Tecnología agrícola',t:'Invernaderos junto al camino',  d:'Vista de los invernaderos desde la carretera, con sus mallas y la sierra al fondo.' }
+];
+
+/* ===== SONIDO (Web Audio API — sin archivos externos) ===== */
+let audioCtx;
+function playClick(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(900, audioCtx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(500, audioCtx.currentTime + .06);
+    g.gain.setValueAtTime(.07, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .1);
+    o.connect(g).connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + .1);
+  }catch(e){}
+}
+document.querySelectorAll('.sound-btn').forEach(b=>b.addEventListener('click',playClick));
+
+/* ===== SLIDESHOW ===== */
+const vp     = document.getElementById('viewport');
+const dotsEl = document.getElementById('dots');
+const sTag   = document.getElementById('sTag');
+const sTitle = document.getElementById('sTitle');
+const sDesc  = document.getElementById('sDesc');
+const ctr    = document.getElementById('counter');
+let cur = 0, timer;
+
+F.forEach((f,i)=>{
+  // slide
+  const s = document.createElement('div');
+  s.className = 'slide'+(i===0?' active':'');
+  const im = document.createElement('img');
+  im.src = f.src; im.alt = f.t;
+  im.loading = i<2?'eager':'lazy';
+  im.addEventListener('click',()=>openLB(f.src,f.t));
+  s.appendChild(im);
+  vp.appendChild(s);
+  // dot
+  const d = document.createElement('button');
+  d.className = 'dot sound-btn'+(i===0?' active':'');
+  d.setAttribute('aria-label','Foto '+(i+1));
+  d.addEventListener('click',()=>{playClick();go(i)});
+  dotsEl.appendChild(d);
+});
+
+function go(i){
+  const slides = vp.querySelectorAll('.slide');
+  const dots   = dotsEl.querySelectorAll('.dot');
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = ((i%F.length)+F.length)%F.length;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  sTag.textContent   = F[cur].tag;
+  sTitle.textContent  = F[cur].t;
+  sDesc.textContent   = F[cur].d;
+  ctr.textContent     = (cur+1)+' / '+F.length;
+  resetTimer();
+}
+
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+go(0);
+
+function resetTimer(){clearInterval(timer);timer=setInterval(()=>go(cur+1),7000)}
+resetTimer();
+
+// Swipe
+let tx=0;
+vp.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX},{passive:true});
+vp.addEventListener('touchend',e=>{const d=e.changedTouches[0].screenX-tx;if(Math.abs(d)>50){playClick();d>0?go(cur-1):go(cur+1)}},{passive:true});
+
+// Teclado
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='ArrowLeft'){playClick();go(cur-1)}
+  if(e.key==='ArrowRight'){playClick();go(cur+1)}
+});
+
+/* ===== LIGHTBOX ===== */
+const lb    = document.getElementById('lb');
+const lbImg = document.getElementById('lbImg');
+
+function openLB(src,alt){lbImg.src=src;lbImg.alt=alt;lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('open');document.body.style.overflow=''}
+
+document.getElementById('lbClose').addEventListener('click',closeLB);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB()});
+
+/* ===== INFO POPUP ===== */
+const infoBtn   = document.getElementById('infoBtn');
+const infoPopup = document.getElementById('infoPopup');
+infoBtn.addEventListener('click',()=>{infoPopup.classList.toggle('show')});
+document.addEventListener('click',e=>{
+  if(!infoBtn.contains(e.target)&&!infoPopup.contains(e.target)) infoPopup.classList.remove('show');
+});
+</script>
+
+</body>
+</html>
