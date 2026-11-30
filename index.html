@@ -152,7 +152,7 @@ body{
 }
 .slide.active{opacity:1}
 
-.slide img{
+.slide img, .slide video{
   width:100%;height:100%;
   object-fit:cover;
   display:block;
@@ -260,14 +260,14 @@ body{
   cursor:zoom-out;
 }
 .lightbox.open{opacity:1;pointer-events:all}
-.lightbox img{
+.lightbox img, .lightbox video{
   max-width:94vw;max-height:92vh;
   object-fit:contain;
   border-radius:6px;
   transform:scale(.93);
   transition:transform .35s;
 }
-.lightbox.open img{transform:scale(1)}
+.lightbox.open img, .lightbox.open video{transform:scale(1)}
 .lb-close{
   position:absolute;top:1rem;right:1rem;
   width:44px;height:44px;
@@ -387,7 +387,7 @@ body{
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lb">
   <button class="lb-close sound-btn" id="lbClose" aria-label="Cerrar">✕</button>
-  <img src="" alt="" id="lbImg">
+  <div id="lbMedia"></div>
 </div>
 
 <!-- INFO BUTTON (créditos ocultos) -->
@@ -401,6 +401,7 @@ body{
 <script>
 /* ===== FOTOS ===== */
 const F = [
+  { src:'fotos/video-pesca.mp4',          tag:'Pesca',              t:'El sector pesquero',            d:'Las labores del mar y la tradición pesquera en la costa de Almería.', type:'video' },
   { src:'fotos/agricultor-cosecha.jpg',   tag:'Agricultura',        t:'El trabajo del agricultor',     d:'Un agricultor recogiendo hortalizas a mano dentro del invernadero.' },
   { src:'fotos/invernadero-cultivo.jpg',   tag:'Agricultura',        t:'Cultivo bajo invernadero',      d:'Plantas creciendo en hileras dentro de un invernadero, protegidas y listas para crecer todo el año.' },
   { src:'fotos/invernadero-recoleccion.jpg',tag:'Productos de la tierra',t:'Listos para recoger',      d:'Cajas de cosecha preparadas entre las plantas para llevar los productos frescos al mercado.' },
@@ -442,11 +443,23 @@ F.forEach((f,i)=>{
   // slide
   const s = document.createElement('div');
   s.className = 'slide'+(i===0?' active':'');
-  const im = document.createElement('img');
-  im.src = f.src; im.alt = f.t;
-  im.loading = i<2?'eager':'lazy';
-  im.addEventListener('click',()=>openLB(f.src,f.t));
-  s.appendChild(im);
+  
+  if(f.type === 'video'){
+    const vid = document.createElement('video');
+    vid.src = f.src;
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.autoplay = (i === 0);
+    vid.addEventListener('click',()=>openLB(f.src,f.t,true));
+    s.appendChild(vid);
+  } else {
+    const im = document.createElement('img');
+    im.src = f.src; im.alt = f.t;
+    im.loading = i<2?'eager':'lazy';
+    im.addEventListener('click',()=>openLB(f.src,f.t,false));
+    s.appendChild(im);
+  }
   vp.appendChild(s);
   // dot
   const d = document.createElement('button');
@@ -459,11 +472,24 @@ F.forEach((f,i)=>{
 function go(i){
   const slides = vp.querySelectorAll('.slide');
   const dots   = dotsEl.querySelectorAll('.dot');
+  
+  // Si la diapositiva actual tiene video, pausarlo al cambiar
+  const curVid = slides[cur].querySelector('video');
+  if(curVid) curVid.pause();
+
   slides[cur].classList.remove('active');
   dots[cur].classList.remove('active');
   cur = ((i%F.length)+F.length)%F.length;
   slides[cur].classList.add('active');
   dots[cur].classList.add('active');
+  
+  // Si la nueva diapositiva tiene video, reproducirlo silenciado automáticamente
+  const nextVid = slides[cur].querySelector('video');
+  if(nextVid){
+    nextVid.currentTime = 0;
+    nextVid.play().catch(()=>{});
+  }
+
   sTag.textContent   = F[cur].tag;
   sTitle.textContent  = F[cur].t;
   sDesc.textContent   = F[cur].d;
@@ -491,11 +517,34 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ===== LIGHTBOX ===== */
-const lb    = document.getElementById('lb');
-const lbImg = document.getElementById('lbImg');
+const lb      = document.getElementById('lb');
+const lbMedia = document.getElementById('lbMedia');
 
-function openLB(src,alt){lbImg.src=src;lbImg.alt=alt;lb.classList.add('open');document.body.style.overflow='hidden'}
-function closeLB(){lb.classList.remove('open');document.body.style.overflow=''}
+function openLB(src,alt,isVideo){
+  lbMedia.innerHTML = '';
+  if(isVideo){
+    const v = document.createElement('video');
+    v.src = src;
+    v.controls = true;
+    v.autoplay = true;
+    v.muted = true; // Sin sonido para respetar tu preferencia
+    v.playsInline = true;
+    lbMedia.appendChild(v);
+  } else {
+    const im = document.createElement('img');
+    im.src = src;
+    im.alt = alt;
+    lbMedia.appendChild(im);
+  }
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLB(){
+  const v = lbMedia.querySelector('video');
+  if(v) v.pause();
+  lb.classList.remove('open');
+  document.body.style.overflow='';
+}
 
 document.getElementById('lbClose').addEventListener('click',closeLB);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
